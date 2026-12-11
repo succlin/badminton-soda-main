@@ -671,6 +671,203 @@
             align-items: center;
             gap: 8px;
         }
+
+        /* ================= 移动端深度自适应 (Mobile Responsive) ================= */
+        @media (max-width: 768px) {
+            body {
+                height: 100dvh;
+            }
+
+            /* 1. 顶部栏适配 */
+            .top-nav {
+                height: auto;
+                padding: 10px 14px;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 8px;
+            }
+            .brand-group {
+                justify-content: flex-start;
+            }
+            .project-input-wrap {
+                width: 100%;
+                justify-content: space-between;
+            }
+            .project-input {
+                flex: 1;
+                width: auto;
+            }
+
+            /* 2. 双栏转单栏 */
+            .workbench-layout {
+                flex-direction: column;
+                overflow-y: auto;
+            }
+
+            /* 3. 左侧大纲在手机端转为紧凑数据条 */
+            .sidebar {
+                width: 100%;
+                border-right: none;
+                border-bottom: 1px solid var(--border-subtle);
+                padding: 10px 14px;
+                gap: 0;
+                overflow-y: visible;
+                flex-shrink: 0;
+            }
+            .sidebar > div:last-child {
+                display: none; /* 手机端隐藏占用大篇幅的树状图，全部空间留给卡片 */
+            }
+            .sidebar-panel-title {
+                margin-bottom: 6px;
+                font-size: 10.5px;
+            }
+            .stats-grid {
+                gap: 6px;
+            }
+            .stat-card {
+                padding: 6px 4px;
+            }
+            .stat-num {
+                font-size: 15px;
+            }
+
+            /* 4. 主卡片流区域 */
+            .content-stream {
+                padding: 14px 14px 130px 14px; /* 留足底部避让距离 */
+                gap: 12px;
+                overflow-y: visible;
+            }
+            .dropzone-hero {
+                padding: 14px;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            .dropzone-hero > div:last-child {
+                width: 100%;
+                display: flex;
+                justify-content: flex-end;
+            }
+
+            /* 5. 卡片组件与缩进重排 */
+            .step-card {
+                flex-direction: column;
+                padding: 12px;
+                gap: 10px;
+            }
+            /* 手机端缩小嵌套缩进，防止卡片被挤扁 */
+            .step-card.level-1 {
+                margin-left: 12px;
+                border-left-width: 3px;
+            }
+            .step-card.level-1::before {
+                width: 8px;
+                left: -10px;
+                top: 16px;
+            }
+            .step-card.level-2 {
+                margin-left: 24px;
+                border-left-width: 3px;
+            }
+            .step-card.level-2::before {
+                width: 8px;
+                left: -10px;
+                top: 16px;
+            }
+
+            .step-left {
+                flex-direction: row;
+                align-items: center;
+                justify-content: flex-start;
+                min-width: auto;
+                gap: 10px;
+            }
+            .img-thumb-container {
+                width: 100%;
+                height: 150px;
+            }
+            .step-body {
+                gap: 8px;
+            }
+            .badges-toolbar {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 8px;
+            }
+            .pills-group {
+                flex-wrap: wrap;
+                gap: 6px;
+            }
+            .pill-btn {
+                padding: 4px 8px;
+                font-size: 10.5px;
+            }
+            .nesting-controls {
+                justify-content: flex-end;
+            }
+            .card-delete-btn {
+                top: 8px;
+                right: 8px;
+                font-size: 18px;
+            }
+
+            /* 6. 底部控制栏铺满手机底端 */
+            .floating-footer {
+                left: 0;
+                padding: 8px 14px;
+                height: auto;
+                min-height: 62px;
+                flex-direction: column-reverse;
+                gap: 6px;
+            }
+            .footer-left-info {
+                position: static;
+                transform: none;
+                font-size: 11px;
+                justify-content: center;
+            }
+            .copyright-slogan {
+                font-size: 11px;
+            }
+            .copyright-text {
+                font-size: 10.5px;
+            }
+            .footer-actions {
+                width: 100%;
+                display: flex;
+                gap: 8px;
+            }
+            .footer-actions .btn-modern {
+                flex: 1;
+                justify-content: center;
+                font-size: 12.5px;
+                padding: 9px 0;
+            }
+
+            /* 7. 弹窗与吐司贴合屏幕 */
+            .modal-box {
+                width: 94vw;
+                max-height: 84dvh;
+            }
+            .modal-body {
+                padding: 12px;
+            }
+            .modal-footer {
+                flex-direction: column;
+                gap: 8px;
+            }
+            .modal-footer .btn-modern {
+                width: 100%;
+                justify-content: center;
+            }
+            .toast-notify {
+                top: 12px;
+                right: 12px;
+                left: 12px;
+                justify-content: center;
+                font-size: 12px;
+            }
+        }
     </style>
 </head>
 <body>
